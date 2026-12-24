@@ -5,6 +5,9 @@ Give it a YouTube, TikTok or Instagram link, or a file on your disk.
 It gets timestamped frames, a transcript, and (optionally) the music, sound effects and on-screen text.
 Then it answers your question about the video.
 
+This is a fork of [claude-video](https://github.com/bradautomates/claude-video) 0.3.2 by Bradley Bonanno.
+See [About](#about) for what is new here.
+
 Works as a skill in Claude Code and in Codex or any other agent that supports [Agent Skills](https://agentskills.io).
 
 ## Install (30 seconds)
@@ -125,10 +128,13 @@ pytest -q
 ```
 
 Tests use generated video clips and make no network calls.
+Three audio tests are skipped if the packages from `requirements-extras.txt` are not installed.
 
 ## About
 
-Includes: contact sheets, spoken-cue and gap-fill frames, near-black frame drop, chapters and pacing, media and transcript cache, faster-whisper (GPU or CPU), the audio timeline, on-screen text, and a flat install-by-clone layout.
+The base is [claude-video](https://github.com/bradautomates/claude-video) by Bradley Bonanno: download, frames, captions and cloud speech-to-text.
+
+This fork adds: contact sheets, spoken-cue and gap-fill frames, near-black frame drop, chapters and pacing, media and transcript cache, faster-whisper (GPU or CPU), the audio timeline, on-screen text, and a flat install-by-clone layout.
 
 MIT licensed, see [LICENSE](LICENSE).
-Made by [Ryan Collins](https://github.com/RyanCollinsAI).
+Changes in this fork by [Ryan Collins](https://github.com/RyanCollinsAI).

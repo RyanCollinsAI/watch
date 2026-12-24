@@ -168,6 +168,7 @@ def _burst(seconds, at, hz, amp, sr=audio.HQ_SR):
 
 
 def test_quiet_ding_is_a_hit_but_a_low_thump_is_not():
+    pytest.importorskip("scipy")
     ref = 20 * np.log10(0.05)  # a mix averaging -26 dBFS
     ding = audio.hits(_burst(6, 3.0, 6000, 0.1), ref, [], np.array([]))
     assert len(ding) == 1 and abs(ding[0]["time"] - 3.0) < 0.1 and not ding[0]["on_cut"]
@@ -176,6 +177,7 @@ def test_quiet_ding_is_a_hit_but_a_low_thump_is_not():
 
 
 def test_hit_under_music_needs_a_video_cut():
+    pytest.importorskip("scipy")
     ref = 20 * np.log10(0.05)
     bed = _burst(6, 3.0, 6000, 0.1)
     assert audio.hits(bed, ref, [[0.0, 6.0]], np.array([])) == []
@@ -221,7 +223,7 @@ def test_result_with_shazam_failures_is_not_cached(monkeypatch, tmp_path):
 
 
 def test_shazam_call_retries_then_reports(monkeypatch, tmp_path):
-    import shazamio
+    shazamio = pytest.importorskip("shazamio")
     tries = []
     async def recognize(self, path):
         tries.append(path)
